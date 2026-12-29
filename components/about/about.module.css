@@ -1,0 +1,867 @@
+.aboutPage {
+  --mint-tint: #E8F5EE;
+  --cream-tint: #FDF4DC;
+  background-color: var(--bg-page);
+}
+
+/* 1. Page Hero Banner */
+.hero {
+  position: relative;
+  background: radial-gradient(
+    circle at 38% 42%,
+    #114C78 0%,
+    #0A3251 48%,
+    #062138 100%
+  );
+  color: var(--white);
+  overflow: hidden;
+  min-height: 445px;
+  display: flex;
+  align-items: center;
+}
+
+.heroPhotoWrapper {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 45%;
+  z-index: 1;
+  clip-path: url(#aboutHeroPhotoClip);
+  overflow: hidden;
+}
+
+.heroPhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transform: scale(1.03);
+  transform-origin: right top;
+}
+
+.heroPhotoGradient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 50, 81, 0.16) 0%,
+    rgba(10, 50, 81, 0) 24%
+  );
+}
+
+.heroCurveRimSvg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 54.6%;
+  width: 110px;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.heroWaveSvg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 86px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.heroContainer {
+  position: relative;
+  z-index: 4;
+  padding-top: 34px;
+  padding-bottom: 68px;
+}
+
+.heroContent {
+  max-width: 650px;
+}
+
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  margin-bottom: 24px;
+}
+
+.breadcrumbLink {
+  color: #cbd5e1;
+  transition: color 0.2s ease;
+}
+
+.breadcrumbLink:hover {
+  color: var(--white);
+}
+
+.breadcrumbCurrent {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.heroEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.heroGoldBar {
+  width: 28px;
+  height: 4px;
+  background-color: var(--accent-gold);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.heroEyebrowText {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e2e8f0;
+}
+
+.heroTitle {
+  font-size: clamp(2.15rem, 3.8vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+
+.heroSubtitle {
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: #e2e8f0;
+  max-width: 530px;
+  margin-bottom: 30px;
+}
+
+.heroInlineHighlights {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.heroHighlightItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 18px;
+  position: relative;
+}
+
+.heroHighlightItem:first-child {
+  padding-left: 0;
+}
+
+.heroHighlightItem:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 10%;
+  bottom: 10%;
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.heroHighlightIcon {
+  color: #e2e8f0;
+  flex-shrink: 0;
+}
+
+.heroHighlightText {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #f1f5f9;
+  line-height: 1.32;
+}
+
+/* 2. 5-Column Highlights Bar */
+.highlightsBar {
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border-gray);
+  box-shadow: var(--shadow-sm);
+}
+
+.highlightsGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.highlightItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 18px 12px;
+  position: relative;
+}
+
+.highlightItem:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 1px;
+  background-color: var(--border-gray);
+}
+
+.highlightIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--ice-blue-soft);
+  color: var(--navy-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.highlightLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.3;
+}
+
+.highlightLine {
+  display: block;
+}
+
+/* 3. Meet the Doctor Overview */
+.meetSection {
+  padding: 36px 0 24px;
+}
+
+.meetGrid {
+  display: grid;
+  grid-template-columns: 330px 1fr 310px;
+  gap: 28px;
+  align-items: center;
+}
+
+.meetPhotoFrame {
+  position: relative;
+  border-radius: 24px 64px 24px 24px;
+  overflow: hidden;
+  background-color: var(--ice-blue);
+  border: 6px solid var(--ice-blue);
+  box-shadow: var(--shadow-md);
+  height: 290px;
+}
+
+.meetPhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.meetEyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.meetTitle {
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  color: var(--navy-primary);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.meetRole {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--accent-blue);
+  margin-bottom: 14px;
+}
+
+.meetBio {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.62;
+  margin-bottom: 12px;
+}
+
+.meetBio:last-child {
+  margin-bottom: 0;
+}
+
+.summaryCard {
+  background-color: var(--ice-blue-soft);
+  border: 1px solid #d7e8f5;
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.summaryRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.summaryRow:not(:last-child) {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #dcebf7;
+}
+
+.summaryIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background-color: var(--white);
+  color: var(--navy-primary);
+  border: 1px solid #d5e8f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.summaryLabel {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--navy-primary);
+  line-height: 1.3;
+}
+
+.summaryValue {
+  font-size: 0.82rem;
+  color: var(--text-dark);
+  line-height: 1.4;
+}
+
+/* 4. Credentials & Expertise Grids */
+.gridSection {
+  padding: 10px 0 18px;
+}
+
+.twoColGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.card {
+  position: relative;
+  background-color: var(--white);
+  border: 1px solid var(--border-gray);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-gray);
+  margin-bottom: 18px;
+}
+
+.cardHeaderIcon {
+  color: var(--navy-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cardTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--navy-primary);
+}
+
+/* Education Timeline */
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-left: 20px;
+  z-index: 2;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background-color: #cbd5e1;
+}
+
+.timelineItem {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.timelineDot {
+  position: absolute;
+  left: -20px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--white);
+  border: 2.5px solid var(--navy-primary);
+}
+
+.yearPill {
+  background-color: var(--ice-blue);
+  color: var(--navy-primary);
+  border: 1px solid #cbd5e1;
+  border-radius: 9999px;
+  padding: 2px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.eduTitleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.eduTitle {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.goldBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: var(--cream-tint);
+  color: #926706;
+  border: 1px solid #f3d78a;
+  border-radius: 9999px;
+  padding: 2px 9px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.eduSub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.watermark {
+  position: absolute;
+  right: 16px;
+  bottom: 8px;
+  color: #e2e8f0;
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Professional Experience */
+.experienceContent {
+  position: relative;
+  z-index: 2;
+  max-width: 72%;
+  padding: 10px 0;
+}
+
+.experienceCallout {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(2rem, 3.2vw, 2.65rem);
+  font-weight: 700;
+  font-style: italic;
+  color: var(--navy-primary);
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.experienceDesc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.stethoscopeAccent {
+  position: absolute;
+  right: 20px;
+  bottom: 14px;
+  color: #cbd5e1;
+  opacity: 0.65;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* International Training */
+.trainingGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.trainingBlock {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  position: relative;
+}
+
+.trainingBlock:first-child {
+  padding-right: 16px;
+  border-right: 1px solid var(--border-gray);
+}
+
+.trainingIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background-color: var(--ice-blue-soft);
+  color: var(--navy-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.trainingYear {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--navy-primary);
+  margin-bottom: 2px;
+}
+
+.trainingPlace {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.35;
+  margin-bottom: 3px;
+}
+
+.trainingDesc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Awards & Recognitions */
+.awardsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.awardCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 6px 8px;
+  position: relative;
+}
+
+.awardCol:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: -7px;
+  top: 12%;
+  bottom: 12%;
+  width: 1px;
+  background-color: var(--border-gray);
+}
+
+.awardGoldCircle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--cream-tint);
+  color: var(--accent-gold);
+  border: 1px solid #f3d78a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.awardColTitle {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+
+.awardColSub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+/* Research & Academic Contributions */
+.checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  position: relative;
+  z-index: 2;
+  max-width: 86%;
+}
+
+.checkItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.86rem;
+  color: var(--text-dark);
+  line-height: 1.45;
+}
+
+.checkIcon {
+  color: #16a34a;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.booksAccent {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  color: #cbd5e1;
+  opacity: 0.65;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Areas of Special Expertise */
+.expertiseGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.expertiseCard {
+  border-radius: var(--radius-md);
+  padding: 16px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.expertiseIce {
+  background-color: var(--ice-blue-soft);
+  border: 1px solid #d7e8f5;
+}
+
+.expertiseCream {
+  background-color: var(--cream-tint);
+  border: 1px solid #f3e1b0;
+}
+
+.expertiseMint {
+  background-color: var(--mint-tint);
+  border: 1px solid #cbe7d7;
+}
+
+.expertiseIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--white);
+  color: var(--navy-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.expertiseIconGold {
+  color: var(--accent-gold);
+}
+
+.expertiseTitle {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--navy-primary);
+  line-height: 1.3;
+}
+
+.expertiseDesc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1120px) {
+  .highlightsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .highlightItem {
+    justify-content: flex-start;
+    border-bottom: 1px solid var(--border-gray);
+  }
+
+  .meetGrid {
+    grid-template-columns: 280px 1fr;
+  }
+
+  .summaryCard {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .summaryRow:not(:last-child) {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 960px) {
+  .hero {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .heroCurveRimSvg,
+  .heroWaveSvg {
+    display: none;
+  }
+
+  .heroPhotoWrapper {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    clip-path: none;
+    order: 2;
+  }
+
+  .heroPhotoGradient {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 50, 81, 0.5) 0%,
+      rgba(10, 50, 81, 0) 35%
+    );
+  }
+
+  .heroContainer {
+    order: 1;
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+
+  .heroContent {
+    max-width: 100%;
+  }
+
+  .heroInlineHighlights {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px 16px;
+  }
+
+  .heroHighlightItem {
+    padding: 0;
+  }
+
+  .heroHighlightItem:not(:last-child)::after {
+    display: none;
+  }
+
+  .twoColGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .meetGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .meetPhotoFrame {
+    max-width: 380px;
+  }
+}
+
+@media (max-width: 640px) {
+  .highlightsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .highlightItem {
+    padding: 14px 10px;
+    gap: 9px;
+  }
+
+  .highlightItem:nth-child(2n)::after {
+    display: none;
+  }
+
+  .highlightItem:last-child {
+    grid-column: 1 / -1;
+    border-bottom: none;
+  }
+
+  .summaryCard {
+    grid-template-columns: 1fr;
+  }
+
+  .trainingGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .trainingBlock:first-child {
+    padding-right: 0;
+    padding-bottom: 16px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-gray);
+  }
+
+  .awardsGrid,
+  .expertiseGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .awardCol:not(:last-child)::after {
+    display: none;
+  }
+
+  .experienceContent,
+  .checklist {
+    max-width: 100%;
+  }
+}
