@@ -1,17 +1,10 @@
-import { Merriweather, Plus_Jakarta_Sans } from "next/font/google";
+import { Merriweather } from "next/font/google";
 import "./globals.css";
 
 const merriweather = Merriweather({
   subsets: ["latin"],
   weight: ["400", "700", "900"],
   variable: "--font-serif",
-  display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
   display: "swap",
 });
 
@@ -25,9 +18,21 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${merriweather.variable} ${plusJakartaSans.variable}`}
+      className={merriweather.variable}
       suppressHydrationWarning
     >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body suppressHydrationWarning>{children}</body>
     </html>
   );
